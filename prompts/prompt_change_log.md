@@ -7,8 +7,9 @@ made because a real call failed.
 ## v1.0 (2026-12-08) - initial bilingual prompt, pre-test
 
 Deployed to Bolna agent `9e55f31f-77ba-4876-9c61-e0424a085d90`.
-`prompts/system_prompt_final.md` is byte-for-byte the text stored on the platform (verified by
-reading the agent back with `get_agent`).
+`prompts/system_prompt_final.md` is the text that was submitted; the stored prompt was read back
+with `get_agent` and compared by eye on 2026-12-08 (no automated diff was possible through the
+connector). Re-verify before submission by exporting the prompt from the dashboard.
 
 Design decisions made before any call:
 
