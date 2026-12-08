@@ -3,19 +3,19 @@
 ```
 Caller phone <-> Telephony (Bolna default number) <-> Bolna pipeline
                                                      |
-        Transcriber: Soniox stt-rt-v5 (multilingual, Hinglish code-switching)
+        Transcriber: Soniox stt-rt-v5 (Hindi base, hints hi + en, Hinglish code-switching)
                                                      |
         LLM: OpenAI gpt-5.4-mini, low reasoning effort, system prompt = prompts/system_prompt_final.md
                                                      |
-        Synthesizer: Maya 2 Native, voice Ananya (female), language auto (Hindi / Indian English)
+        Synthesizer: Sarvam bulbul:v3, voice Priya (female), language hi (Hindi with English code-mixing)
 ```
 
 | Component | Choice | Why |
 |---|---|---|
 | Platform | Bolna | Preferred in brief; connector allows agent configuration and call/transcript inspection |
 | Agent type | `simple_llm_agent` | One prompt, no extra infrastructure; behaviour is prompt-driven |
-| Transcriber | Soniox `stt-rt-v5` | One model, per-token language ID, mid-sentence Hindi/English switching |
-| Synthesizer | Maya `Ananya`, language `auto` | Indian female voice covering Hindi and Indian English; detects language per utterance |
+| Transcriber | Soniox `stt-rt-v5`, `language: hi`, hints `[hi, en]` | One model, per-token language ID, mid-sentence Hindi/English switching. `language: multi` was rejected by the API |
+| Synthesizer | Sarvam `bulbul:v3`, voice `Priya`, language `hi` | Indian female voice built for Hindi with English code-mixing. Maya 2 Native was the first choice but the API rejected it as deprecated |
 | LLM | `gpt-5.4-mini`, `reasoning_effort: low` | Low reasoning lets the model rebuild the ledger each turn without large latency |
 | Hang-up | Prompt-based plus silence and duration caps | Ends the call after a closing line |
 
