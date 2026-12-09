@@ -24,14 +24,15 @@ for the fallback options.
 
 ## Runtime variables
 
-Verified against Bolna's current documentation: user variables use double braces `{{name}}` and are
-passed in `user_data` when the call is placed.
+Verified against Bolna's current documentation: variables use double braces `{{name}}` and are passed in
+`user_data` when the call is placed. Prompt v1.1 declares every variable named in the assignment PDF and
+gives a default for each, so the agent still behaves if one arrives empty.
 
-| Brief variable | Implementation |
+| Variable | How it reaches the agent |
 |---|---|
-| `customer_name` | `{{customer_name}}` passed in `user_data` (required) |
-| `company_name`, `agent_name`, `agent_gender` | Fixed in the prompt (Aangan Capital, Aarohi, female) |
-| `language_to_speak` | Not a variable: the agent mirrors the customer's language each turn |
+| `customer_name` | `{{customer_name}}` in the prompt and the welcome message (required) |
+| `company_name`, `agent_name`, `agent_gender` | `{{...}}` placeholders; defaults Aangan Capital, Aarohi, female |
+| `language_to_speak` | `{{language_to_speak}}`; starting language only, the customer's language wins |
+| `additional_context_from_rag` | `{{additional_context_from_rag}}`; `None` when unused; cannot override rules |
 | `current_date`, `current_day`, `current_time` | Appended automatically by Bolna; `timezone` can be passed in `user_data` |
-| `conversation_history`, `customer_utterance` | Native to the platform's chat context |
-| `additional_context_from_rag` | Not used: approved product facts are embedded in the prompt to avoid retrieval drift |
+| `conversation_history`, `customer_utterance` | Native chat context of the platform; the prompt names them explicitly |

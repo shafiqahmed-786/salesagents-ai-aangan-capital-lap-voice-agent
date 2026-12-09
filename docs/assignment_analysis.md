@@ -2,11 +2,39 @@
 
 ## Source material
 
-This analysis is based on the master execution brief supplied with the assignment.
-**Open item:** the original assignment PDF
-(`prompt-engineer-voice-agent-design-aangan-capital-lap.pdf`) had not been supplied to the
-engineering session when this document was written. Every rule below must be cross-checked against
-the PDF before final submission. Any difference is recorded in `prompts/prompt_change_log.md`.
+Two sources: the master execution brief and the assignment PDF
+(`prompt-engineer-voice-agent-design-aangan-capital-lap.pdf`). The PDF was supplied on 2026-12-08 and
+cross-checked line by line against prompt v1.0 before any test call.
+
+### PDF cross-check result
+
+| PDF requirement | v1.0 | Action |
+|---|---|---|
+| Greeting, verify customer, busy gives callback time | Covered | none |
+| Pitch up to 75 lakh, wording free | Covered | none |
+| Seven checkpoints, sequential, out-of-order answers noted and not re-asked | Covered | none |
+| Disqualify politely "for this specific offer at this time" and end | Closing lacked "at this time" | Added in v1.1 (EN and HI) |
+| Transfer on existing loan or EMI reduction, then end | Covered | none |
+| Above 75 lakh: explain limit, ask to proceed with maximum | Covered | none |
+| Handoff only when all 7 answered; skipped questions must be asked later | Implicit | Made explicit in v1.1 (turn step 6 and gate) |
+| System prompt must account for company_name, customer_name, agent_name, agent_gender, current_date/day/time, additional_context_from_rag, language_to_speak, conversation_history, customer_utterance | Only customer_name | Added a RUNTIME VARIABLES section in v1.1 with defaults |
+| Not just yes/no answers; natural talk | Covered | none |
+| No prompt length limit | n/a | none |
+| Handle imperfect transcripts | Covered | none |
+| At least one Hindi call; recording and call logs public | Process | Tracked in the checklist |
+
+### Wording note: "pre-approved"
+
+The PDF's use-case paragraph calls the product a "pre-approved" offer. The agent deliberately does
+not use that word: it conflicts with the PDF's own rule that qualification happens on the call and with
+the requirement never to guarantee approval. The pitch says "a Loan Against Property offer of up to
+seventy-five lakh rupees".
+
+### Where the PDF is silent (interpretation choices below)
+
+Partly-cash income, a customer who is not an owner, occupations other than salaried or self-employed,
+what happens when the customer declines the 75 lakh maximum (the agent ends politely), and a customer
+who cannot estimate the property value.
 
 ## Objective
 

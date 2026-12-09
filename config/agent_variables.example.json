@@ -1,4 +1,9 @@
 {
   "customer_name": "Test Customer",
+  "company_name": "Aangan Capital",
+  "agent_name": "Aarohi",
+  "agent_gender": "female",
+  "language_to_speak": "English",
+  "additional_context_from_rag": "None",
   "timezone": "Asia/Kolkata"
 }

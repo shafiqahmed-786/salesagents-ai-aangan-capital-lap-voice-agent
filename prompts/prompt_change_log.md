@@ -28,6 +28,26 @@ Assumptions to cross-check against the assignment PDF (not yet supplied to this 
 partly-cash income is rejected; non-owner is rejected after clarification; occupation other than
 salaried or self-employed is rejected after clarification.
 
+## v1.1 (2026-12-08) - cross-check against the assignment PDF, pre-test
+
+Applied to the live agent with `update_agent` (same agent id; no duplicate created) and read back with
+`get_agent`. Made before any test call, so every recording is on v1.1.
+
+| Change | Reason (PDF section) |
+|---|---|
+| Added RUNTIME VARIABLES section: company_name, agent_name, agent_gender, customer_name, language_to_speak, current_date/day/time, conversation_history, customer_utterance, additional_context_from_rag, each with a default when empty | Section 4 requires the prompt logic to account for these |
+| Role line now says name, company and gender come from the variables, with defaults | Same |
+| "Start in language_to_speak if given, but the customer's language always wins" | `language_to_speak` plus the need to switch mid-call |
+| Turn step 6 and the handoff gate now say to go back and ask any checkpoint skipped because of a diversion | Section 5, Handoff Gates |
+| Disqualification closing says "at this time" (Hindi: फ़िलहाल) | Section 3, Immediate Disqualification |
+
+Decision not to change: the PDF's word "pre-approved" is not used in the pitch (see
+`docs/assignment_analysis.md`).
+
+Operational consequence: Bolna shows each `{{variable}}` as a test field. For test calls set
+`customer_name`, `company_name`, `agent_name`, `agent_gender`, `language_to_speak`, and
+`additional_context_from_rag` (value `None`).
+
 ## Platform findings recorded during deployment (not prompt changes)
 
 - Bolna's public docs page still listed Maya 2 Native; the API rejected it as deprecated.

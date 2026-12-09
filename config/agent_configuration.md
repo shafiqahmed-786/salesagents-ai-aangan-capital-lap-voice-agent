@@ -2,7 +2,8 @@
 
 Agent id: `9e55f31f-77ba-4876-9c61-e0424a085d90`
 Name: `Aarohi - Aangan Capital LAP Qualifier`
-Created through the Bolna connector on 2026-12-08 and read back with `get_agent` to verify.
+Created through the Bolna connector on 2026-12-08. Prompt updated in place to v1.1 the same day (see
+`prompts/prompt_change_log.md`). Read back with `get_agent` after each change.
 
 ## Pipeline
 
@@ -30,13 +31,22 @@ Created through the Bolna connector on 2026-12-08 and read back with `get_agent`
 
 ## Variables
 
-Pass in `user_data` when placing a test call (also appear as test fields in the dashboard):
+Pass in `user_data` when placing a call (they also appear as test fields in the dashboard):
 
 ```json
-{ "customer_name": "Test Customer", "timezone": "Asia/Kolkata" }
+{
+  "customer_name": "Test Customer",
+  "company_name": "Aangan Capital",
+  "agent_name": "Aarohi",
+  "agent_gender": "female",
+  "language_to_speak": "English",
+  "additional_context_from_rag": "None",
+  "timezone": "Asia/Kolkata"
+}
 ```
 
-Only `customer_name` is required. Date and time are appended to the prompt by Bolna.
+Only `customer_name` is needed for the welcome message. The others fall back to defaults in the prompt
+if left empty. Date and time are appended to the prompt by Bolna.
 
 ## Deliberately not configured
 
