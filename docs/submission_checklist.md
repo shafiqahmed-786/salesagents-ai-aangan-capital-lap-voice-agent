@@ -32,7 +32,7 @@ Use the form from the hiring email (https://forms.gle/mCAarVeUehsbUYDp8), not th
 - [ ] README results section filled from real evidence only
 - [ ] Repository public, opens in a private browser window, no secrets
 - [ ] Drive link opens in a private browser window
-- [ ] Form fields: email shafiqahmed0673@gmail.com, name Shafiq Ahmed Khan, repo URL, Drive URL, platform Bolna
+- [ ] Form fields: your submission email, name Shafiq Ahmed Khan, repo URL, Drive URL, platform Bolna
 
 ## Form text for "Anything else" (edit after testing)
 
