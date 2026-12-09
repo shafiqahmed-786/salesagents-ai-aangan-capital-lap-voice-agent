@@ -4,9 +4,9 @@ A bilingual (Hindi and English) outbound voice agent, **Aarohi**, that runs a pr
 Property (LAP) eligibility check for Aangan Capital and qualifies suitable customers for a senior loan
 expert's callback. Built for the SalesAgents AI assignment on the Bolna voice platform.
 
-> **Status (2026-12-08):** agent deployed and configured; prompt v1.0 written. Real-call testing has
-> **not** been done yet, so the results section below is intentionally empty. See
-> `docs/submission_checklist.md`.
+> **Status (2026-12-08):** agent deployed and configured; prompt v1.1 live (cross-checked against the
+> assignment PDF). Real-call testing has **not** been done yet, so the results section below is
+> intentionally empty. See `tests/test_summary.md` and `docs/submission_checklist.md`.
 
 ## Problem and objective
 
@@ -75,14 +75,14 @@ Thirty edge cases are mapped to prompt rules in `docs/edge_cases.md`.
 
 ## Testing methodology
 
-Fifteen scenarios (`tests/test_scenarios.md`) with tester scripts; seven priority scenarios are run as
-real recorded calls, others by controlled sessions clearly labelled as simulations. Every failure is
+Fifteen core scenarios plus four extras (`tests/test_scenarios.md`) with tester scripts, each run as a real
+call with a saved recording and transcript. Every failure is
 logged in `tests/regression_log.md`, the prompt is revised, the scenario re-run, and the change recorded
 in `prompts/prompt_change_log.md`.
 
 ## Actual testing results
 
-**None yet.** `tests/test_results.csv` lists every scenario as NOT RUN. This section will be filled
+**None yet.** `tests/test_results.csv` lists every scenario as NOT RUN and `tests/test_summary.md` gives the counts (0 executed). This section will be filled
 only from real recordings and transcripts.
 
 ## Deployment

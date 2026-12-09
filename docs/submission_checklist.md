@@ -3,20 +3,18 @@
 Deadline: **Friday 11 December 2026, 11:59 PM IST.** Target finish: 6 PM IST.
 Use the form from the hiring email (https://forms.gle/mCAarVeUehsbUYDp8), not the instructions in the PDF.
 
-## Status (as of 2026-12-08)
+## Status (as of 2026-12-08, late evening)
 
 | Item | Status |
 |---|---|
-| Agent deployed on Bolna | Done, verified by reading the config back |
-| Final system prompt written and deployed | Done (v1.0, pre-test) |
+| Agent deployed on Bolna | Done, id `9e55f31f-77ba-4876-9c61-e0424a085d90` |
+| Assignment PDF cross-check | Done; prompt updated to v1.1 (pre-test) |
+| Final system prompt on the live agent | v1.1, read back and verified |
 | Repository with staged commit history | Done locally; **not yet pushed to GitHub** |
-| Assignment PDF cross-check | **Pending: PDF not yet supplied** |
-| Real English call, recording and transcript | Pending: needs the account owner to place calls |
-| Real Hindi call, recording and transcript | Pending |
-| Out-of-order, disqualification, transfer, max-amount, callback calls | Pending |
-| Prompt iteration from failed calls | Pending (needs call results) |
-| Google Drive folder, "Anyone with the link, Viewer" | Pending |
-| Public GitHub repository, history intact | Pending |
+| Real calls, recordings, transcripts | **0 of 15 core scenarios run.** Needs the account owner to place calls |
+| Prompt iteration from failed calls | Pending call results |
+| Google Drive folder, "Anyone with the link, Viewer" | Folder tree prepared locally; Drive connector available but not connected; sharing must be set in Drive |
+| Public GitHub repository, history intact | Pending push by the account owner |
 | Google Form submitted | Pending |
 
 ## Final audit
