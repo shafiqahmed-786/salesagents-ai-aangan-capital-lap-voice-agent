@@ -1,107 +1,252 @@
-# Aangan Capital LAP Voice Agent
+# Aangan Capital — AI Voice Agent for Loan Against Property (LAP)
 
-A bilingual (Hindi and English) outbound voice agent, **Aarohi**, that runs a preliminary Loan Against
-Property (LAP) eligibility check for Aangan Capital and qualifies suitable customers for a senior loan
-expert's callback. Built for the SalesAgents AI assignment on the Bolna voice platform.
+**Aarohi** is a bilingual AI voice agent built on the Bolna platform for Aangan Capital. It conducts preliminary Loan Against Property (LAP) eligibility conversations with existing customers, captures required information, handles common customer queries, and routes eligible customers to a senior loan expert for further assistance.
 
-> **Status (2026-12-08):** agent deployed and configured; prompt v1.1 live (cross-checked against the
-> assignment PDF). Real-call testing has **not** been done yet, so the results section below is
-> intentionally empty. See `tests/test_summary.md` and `docs/submission_checklist.md`.
+The project was developed as part of the SalesAgents AI Engineer assignment.
 
-## Problem and objective
+<p align="center">
+  **Languages:** English | Hindi | Hinglish  
+  **Platform:** Bolna  
+  **Agent:** Aarohi — Aangan Capital LAP Qualifier
+</p>
 
-Aangan Capital wants to contact existing customers about a Loan Against Property of up to
-Rs 75,00,000, check seven eligibility criteria, and pass only fully qualified customers to a senior
-loan expert. The agent is not an approval authority: it never guarantees approval, quotes a rate, or
-invents policy.
+---
 
-## Platform and technology
+## Project Overview
 
-| Layer | Choice |
+Aangan Capital offers eligible customers a Loan Against Property of up to **₹75,00,000**.
+
+The objective of Aarohi is to automate the first stage of customer qualification through natural voice conversations.
+
+The agent:
+
+- Introduces itself and verifies the customer.
+- Explains the LAP offer.
+- Collects seven preliminary eligibility checkpoints.
+- Handles answers volunteered out of order.
+- Clarifies ambiguous or incorrectly recognised information.
+- Identifies disqualifying conditions.
+- Routes existing-loan transfer enquiries to the appropriate specialist.
+- Hands qualified customers over to a senior loan expert.
+
+**Important:** Aarohi performs preliminary qualification only. It does not approve loans, guarantee eligibility for final sanction, or quote unverified interest rates.
+
+## Technology Stack
+
+| Component | Technology |
 |---|---|
-| Platform | Bolna (`simple_llm_agent`) |
-| Speech-to-text | Soniox `stt-rt-v5`, Hindi base with Hindi and English hints (Hinglish code-switching) |
-| LLM | OpenAI `gpt-5.4-mini`, low reasoning effort |
-| Voice | Sarvam `bulbul:v3`, female voice Priya |
-| Details | `config/agent_configuration.md`, `docs/architecture.md` |
+| Voice AI platform | Bolna |
+| Speech-to-text | Soniox |
+| Large Language Model | OpenAI GPT-5.4-mini |
+| Text-to-speech | Sarvam Bulbul v3 |
+| Voice | Priya |
+| Telephony | Plivo |
+| Conversation orchestration | Bolna Simple LLM Agent |
+| Prompt engineering | Structured bilingual system prompt |
 
-## Conversation lifecycle
+Configuration details are maintained in `config/agent_configuration.md`.
 
-Greeting and identity check (agent introduces itself as automated) → recording notice and permission →
-seven checkpoints → recap and confirmation → handoff gate → closing. Side exits: busy callback, third
-party, wrong number, not interested, do-not-contact, existing loan transfer, disqualification.
+## Supported Languages
 
-## Eligibility logic
+Aarohi is designed for conversations in:
 
-| # | Checkpoint | Eligible | Disqualifying |
-|---|---|---|---|
-| 1 | Property type | Residential, commercial, industrial | Agricultural |
-| 2 | Ownership | Sole or joint | Not an owner |
-| 3 | Original documents | Available | Unavailable, photocopies only |
-| 4 | Loan amount | Up to 75 lakh; above 75 lakh only if the customer accepts 75 lakh | Declines the 75 lakh maximum |
-| 5 | Occupation and income | Salaried or self-employed, bank income | Cash income |
-| 6 | Market value | Any reasonable estimate | none (no threshold) |
-| 7 | Tenure | 3 to 15 years inclusive | Below 3 or above 15 |
+- **English:** Natural English conversations.
+- **Hindi:** Hindi conversations with appropriate feminine language forms for the agent.
+- **Hinglish:** Natural mixing of Hindi and English.
 
-Full rules and interpretation choices: `docs/eligibility_rules.md`, `docs/assignment_analysis.md`.
+The intended conversation behaviour is to follow the customer's preferred language and switch when the customer switches languages.
 
-## State management and out-of-order capture
+## Customer Qualification Workflow
 
-The prompt defines a silent ledger (the 20 fields in `docs/conversation_state_machine.md`) that the
-model rebuilds from the whole conversation each turn, plus a fixed priority ladder: stop request,
-identity, existing loan, capture, disqualifier, side question, next question, finish. Every answer in
-the latest utterance is captured; the next question is always the lowest checkpoint not yet passed, so
-a customer who volunteers three answers at once is never asked those questions again. After any side
-question or interruption the agent returns to the exact pending checkpoint.
+The agent follows seven eligibility checkpoints.
 
-**Limit to be aware of:** the ledger lives in the model's reading of the transcript, not in server-side
-code. Testing is therefore essential, and the weak spots are listed in `docs/edge_cases.md`.
+| # | Eligibility checkpoint | Preliminary eligibility rule |
+|---|---|---|
+| 1 | Property type | Residential, commercial and industrial properties are eligible. Agricultural properties are not eligible. |
+| 2 | Property ownership | Sole or joint ownership is eligible. |
+| 3 | Original property documents | Original property documents must be available. |
+| 4 | Loan amount | Maximum offer is ₹75 lakh. Customers requesting more must agree to proceed with the ₹75 lakh limit. |
+| 5 | Occupation and income | Salaried and self-employed customers are eligible when income is received through a bank. Cash income is not eligible. |
+| 6 | Property market value | Approximate current market value is collected. No minimum or maximum valuation threshold is specified in the assignment. |
+| 7 | Loan tenure | The requested tenure must be between 3 and 15 years, inclusive. |
 
-## Language support
+### Conversation and Decision Logic
 
-One bilingual prompt that mirrors the customer's language every turn (English, Hindi in Devanagari,
-Hinglish), switches immediately if the customer switches, uses feminine Hindi forms for the agent, and
-speaks all numbers as words.
+The conversation follows this sequence:
 
-## Speech-recognition error handling
+1. Greeting and customer identification.
+2. Availability confirmation.
+3. LAP offer explanation.
+4. Seven eligibility checkpoints.
+5. Clarification of ambiguous answers.
+6. Eligibility recap and customer confirmation.
+7. Final handoff or appropriate exit.
 
-Never guesses on cash versus bank, numbers, lakh versus crore or negations; asks a short either/or
-clarification; a bare "haan" only answers the question just asked; the last clear statement wins
-on self-correction; tenure is read back in words before a disqualification is applied.
+### Important Conversation Branches
 
-## Edge cases
+- **Existing property loan:** Route the customer to the loan-transfer specialist instead of continuing fresh-loan qualification.
+- **Customer is busy:** Ask for a preferred callback time.
+- **Agricultural property:** Explain that the property type is not eligible for this offer.
+- **Original documents unavailable:** Explain the relevant eligibility requirement.
+- **Cash income:** Explain the bank-income requirement.
+- **Loan amount above ₹75 lakh:** Explain the maximum offer and ask whether the customer is willing to proceed at the cap.
+- **Customer declines the cap:** End the qualification appropriately.
+- **Customer requests no further contact:** Respect the request and end the conversation.
 
-Thirty edge cases are mapped to prompt rules in `docs/edge_cases.md`.
+A qualified handoff is permitted only after all seven checkpoints have been answered, eligibility conditions are satisfied, and the customer confirms the captured information.
 
-## Testing methodology
+## Conversation State Management
 
-Fifteen core scenarios plus four extras (`tests/test_scenarios.md`) with tester scripts, each run as a real
-call with a saved recording and transcript. Every failure is
-logged in `tests/regression_log.md`, the prompt is revised, the scenario re-run, and the change recorded
-in `prompts/prompt_change_log.md`.
+Aarohi uses a structured conversational state-management approach.
 
-## Actual testing results
+Key behaviours include:
 
-**None yet.** `tests/test_results.csv` lists every scenario as NOT RUN and `tests/test_summary.md` gives the counts (0 executed). This section will be filled
-only from real recordings and transcripts.
+- Capturing multiple answers from a single customer response.
+- Remembering previously answered eligibility checkpoints.
+- Avoiding repeated questions.
+- Returning to unanswered checkpoints after interruptions.
+- Prioritising explicit customer corrections over earlier unclear answers.
+- Asking for clarification when speech recognition produces uncertain numbers, amounts or negations.
+- Preventing premature qualification or handoff.
+
+The detailed state model is documented in `docs/conversation_state_machine.md`.
+
+## Testing and Validation
+
+Real outbound test calls have been completed in both English and Hindi using the deployed Bolna agent.
+
+### Completed language tests
+
+| Test | Language | Status |
+|---|---|---|
+| T01 | English | Completed — real test call |
+| T02 | Hindi | Completed — real test call |
+
+### Hindi call evidence
+
+The completed Hindi test involved a residential property, sole ownership, a ₹40 lakh loan requirement, salaried income, an approximate property value of ₹80 lakh, and a requested tenure of 10 years.
+
+The conversation demonstrated:
+
+- Hindi-English conversational interaction.
+- Capture of information volunteered during the conversation.
+- Handling of a customer correction to the property valuation.
+- Eligibility recap and senior-expert handoff.
+
+**Improvements identified during testing:**
+
+1. The agent should explicitly confirm that the customer possesses original property documents, rather than accepting a general statement that documents are available.
+2. The customer-name variable should not appear as an unresolved placeholder in the spoken greeting or closing.
+
+These findings are documented for prompt improvement and regression testing.
+
+### Remaining test scenarios
+
+Additional planned scenarios include:
+
+- Hinglish language switching.
+- Out-of-order answer capture.
+- Agricultural-property disqualification.
+- Missing original documents.
+- Cash-income disqualification.
+- Loan amount above the offer limit.
+- Existing-loan transfer enquiries.
+- Busy-customer callback handling.
+- Unclear speech and numeric clarification.
+- Tenure boundary validation.
+- Wrong-number and third-party handling.
+- Customer refusal and do-not-contact requests.
+
+Only tests supported by actual execution evidence should be marked as passed.
+
+See `tests/test_scenarios.md`, `tests/test_results.csv`, and `tests/regression_log.md`.
 
 ## Deployment
 
-Bolna agent id `9e55f31f-77ba-4876-9c61-e0424a085d90` (verified by reading the configuration back).
-Run a test through the Bolna dashboard (Web Call or phone call) with `customer_name` set.
+**Platform:** Bolna Agent Studio
 
-## Recordings and transcripts
+**Agent name:** Aarohi - Aangan Capital LAP Qualifier
 
-See `assets/demo_recordings_drive_link.md` (link added once the Drive folder exists).
+**Agent ID:** `9e55f31f-77ba-4876-9c61-e0424a085d90`
 
-## Repository layout
+The agent is configured and deployed on Bolna. Test executions are initiated through the Bolna dashboard.
 
+## Repository Structure
+
+```text
+salesagents-ai-aangan-capital-lap-voice-agent/
+│
+├── assets/
+│   └── demo_recordings_drive_link.md
+│
+├── config/
+│   ├── agent_configuration.md
+│   └── agent_variables.example.json
+│
+├── docs/
+│   ├── assignment_analysis.md
+│   ├── architecture.md
+│   ├── conversation_state_machine.md
+│   ├── eligibility_rules.md
+│   ├── edge_cases.md
+│   └── submission_checklist.md
+│
+├── prompts/
+│   ├── system_prompt_final.md
+│   └── prompt_change_log.md
+│
+├── tests/
+│   ├── test_scenarios.md
+│   ├── test_results.csv
+│   ├── test_summary.md
+│   └── regression_log.md
+│
+├── .gitignore
+├── LICENSE
+└── README.md
 ```
-prompts/   system_prompt_final.md, prompt_change_log.md
-config/    agent_configuration.md, agent_variables.example.json
-docs/      assignment_analysis, architecture, conversation_state_machine, eligibility_rules, edge_cases, submission_checklist
-tests/     test_scenarios.md, test_results.csv, regression_log.md
-assets/    demo_recordings_drive_link.md
-```
 
-The deployed agent uses one bilingual prompt, so there are no separate English and Hindi prompt files.
+## Call Recordings and Transcripts
+
+Actual call recordings, transcripts and final prompt evidence are maintained separately in the Google Drive submission folder.
+
+**Google Drive evidence folder:** Add the final shared Google Drive URL here once uploaded and verified.
+
+The folder should contain:
+
+- Final system prompt.
+- Prompt change log.
+- English call recording and transcript.
+- Hindi call recording and transcript.
+- Additional completed test recordings and transcripts.
+- Test results and testing summary.
+
+## Security and Privacy
+
+- API keys and credentials must be stored outside the public repository.
+- Environment files and sensitive configuration must not be committed.
+- Private call recordings and personal customer information must not be published in this repository.
+- Test calls should use the developer's own number or consenting participants.
+- No real customer information should be included in public test evidence.
+
+## Future Improvements
+
+- Strengthen multilingual speech recognition and natural language switching.
+- Improve original-document verification and customer-name variable handling.
+- Expand regression testing across edge cases.
+- Improve structured extraction and call outcome reporting.
+- Integrate reliable callback scheduling and specialist notification workflows.
+- Validate voice quality across English, Hindi and Hinglish.
+
+## Author
+
+**Shafiq Ahmed Khan**
+
+GitHub: [@shafiqahmed-786](https://github.com/shafiqahmed-786)
+
+**Project Repository:**  
+[SalesAgents AI — Aangan Capital LAP Voice Agent](https://github.com/shafiqahmed-786/salesagents-ai-aangan-capital-lap-voice-agent)
+
+---
+
+*Built as part of the SalesAgents AI Engineer assignment.*
